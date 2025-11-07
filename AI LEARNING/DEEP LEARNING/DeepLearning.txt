@@ -1,0 +1,224 @@
+Pytorch:
+    python library use to creat LLM projects
+    open source
+    torch (framework use to make deep learning projects)
+    but torch is lua language based
+    to make it simple torch is also created with python 
+    python = python  + torch
+    created by meta
+
+    Timeline:
+        pytorch0.1 -> 2017 -> use dynamic computational graphs
+        pytorch1.0 -> 2018 -> use torchscript, integrate with caffe2(debugging library)
+        pytorch1.x -> support distributed training ,onxx compatibility, quantization(model compression & efficiency),more ecosystem  libraries
+        pytorch2.0 -> performance improvment, deployment enhancment, more optimizations(latency, TPUs)
+
+    Core Features:
+        Tensor computations
+        GPU acceleration
+        Dynamic computation graphs
+        Automatic Diffrentiation
+        Distributed training
+        Interopeertability with other libraries
+
+
+                        Pytorch    Tenserflow:
+    language            python     many language(cpp, js, swift)
+    use                 easy       hard
+    deployment power    less       more
+    performance         same       same
+    High level API      less       more
+    learning            easy       hard
+    custom              more       less
+    Future-power        more       less
+    Generative AI       necessary  not necessary
+
+    There are many pytorch modules and domain & ecosystem libraries learn it through google for theory purpose
+    There are very large companies which uses pytorch lke meta, facebook
+
+Tensors:
+    specialized multidimensional array (datastructure)
+    Examples:
+        scaler Tensor : 0 dimension (only single value)
+        vector Tensor : 1 dimension (only array)
+        matrics Tensor : 2 dimension (matrix by 2D array, images)
+        3D Tensor : 3 dimension (colored images)
+        4D Tensor : 4 dimension (group of colored images)
+        5D Tensor : 5 dimension (video data)
+    Use:
+        perform mathematical operations
+        mapping real world data
+        efficient computations
+    use in deep learning:
+        to train data data sotred in tensors
+        to present weights and biases
+        to do matrix operations
+        used in training process
+
+AutoGrad:
+    Automatic Diffrentiation module for tensor operations
+    calculate derivatives which is need to train neural networks
+    more large nested functions -> hard to find derivative -> hard to code
+    An neural network is also a nested function
+    if nested function is large , computation is hard
+    to solve this probblem Autograd is created
+    Training process of neural network:
+        Forward pass -> after giving input calculate output
+        calculate loss -> calulate loss function to quantify error
+        Backward pass -> compute gradients of loss with respect to parameters
+        Upgrade Gradients ->  adjust parameter using an optimization algorithm
+
+Training Pipeline:
+    create model 
+    forward pass
+    loss calculation
+    backward pass
+    parameters update
+
+Neural Network Models:
+    improves training in NN training Pipeline
+    ability to creat neuron and layers
+    library having class to build a neural networks
+    components:
+        modules
+        activational functions
+        loss functions 
+        contaner module
+        regularizaation & dropout
+    torch.optim module:
+        provide variety of optimization algorithm to update parameters of your module
+        handles weights update efficiently
+
+Dataset & DataLoader class:
+    core abstractions in pytorch
+    decouples how you define data from ow you efficiently iterate it over training loops
+    in normal training pipeline we send entire data to forward pass
+    through this we use gradients called as batch gradients(to update parameters we use entire dataset also to calulate gradient descents)
+    use of batch gradients are not good
+        memory inefficient
+        not a good convergence (cause update are slow)
+    solution : using of batches to train the model
+               known as minibatch gradient descent
+    data is in memory -> data loaded using DataClass -> dataloader make batches of class -> batches send to training
+    Dataset defines:
+        _init_()            how data should be loades
+        _len_()             total no.of samples
+        _getitem_(index)    give particular row
+    DataLoader :
+        in start of epoch shuffle all indices using sampler
+        using these indices we create chunks
+        indices sent to _getitem_() to send data row by row
+        then batches created
+        sent to trained
+
+Artificial Neural Network:
+    computational model inspired by how bilogical brain works its made up of layers of neurons connected by weights
+    input layer -> Hidden layers -> Output layer
+    used in Natural language processing
+
+Training on GPU:
+    as there are very large datasets
+    cpu cannot do operations faaster
+    to do faster operations we need GPU
+    GO ON RUNTIME AND SELECT GPU
+    1. check GPU availabel
+    2. if available store in device variable
+    3. convert  model from cpu to gpu
+    4. modify training loop (batchfeatures, batchlabels) by moving data to GPU
+    5. modify evolution loop by moving data to GPU
+    6. optimize gpu
+        use large batch size 
+        pin memory = true at dataloader for fast operations
+
+Optimizing Neural Network:
+    ther is huge diffrence between training and testing dataset so model is overfitted
+    to remove overfitting we need to optimize the model
+    there are many ways to optimized the Neural Network model
+        Adding more data
+        reducing complexity of NN architecture
+        regularization
+        dropouts : turn off some random neurons in model
+        Data Augmentation : modiffying data to create diffrent variations of data
+        Batch Normalization : to stablize train
+        Early stopping : for epochs
+    Dropout:
+        Applied to hidden layers
+        Applied after ReLU activation function
+        Randomly turnoffs p% neurons in hidden layer using each forward pass
+        This has regularization effect 
+        During evaluation dropout is not used
+        Simplify NN
+        reduce overfitting
+    Batch Normalization:
+        improve training stability
+        internal coverient shift -> probblem -> constantly changinng weights -> change in distribution -> unstable training
+        during every minibatch -> normalize activation -> making data distribution same for all batches
+        applied to hiddden layers
+        applied after linear layer and before activation layers
+        normalizes activation
+        reduces covarient shifft
+        regularization effect
+        consistent during evaluation
+    Regularization(L2):
+        add penalty to original loss function
+        minimizes loss and their combinations
+        high values of weights are not attained
+        reduces overfitting
+        Regularization applied on model weight not on biases
+        controlled by Hyperparameter
+
+Hyperparameter Tunning ANN using Optuna:
+    question is how we decide hidden layers, 1st hidden layer, epochs, batch sizes, learning rate, dropout
+    too find these values we need to experiment to learn it  called as Hyperparameter tunning
+    done using GridsearchCV, randomsearchCV, Bayesian search(most advanced done using optuna library)
+    we can hyperttune no.of hidden layers, neurons per layer, no.of epochs, optimizer, learning rate, Batch size, Dropout rate, Weight decay(lambda)
+    optuna code:
+        create objective function(trial object as input)
+        search space create for every parameter
+        initialize model
+        initiates parameter
+        run training loop
+        run evaluation loop
+        you can use optuna x MLFlow for experimental tracking to plot resuts on graphs
+
+Convolutional Neural Network:
+    NN good for imaage and video based data for better works
+    good for grid based data whicch has pixels
+    they can easily identify special patterns in grid data
+    convolutional layer -> pooling layer -> Tensor in 1D -> ANN
+
+Transfer Learning:
+    using a pretrained model is a Transfer Learning like VGG-16 model
+    we get all pretrained models from torchvision library
+    machine learning technique we create one model and reuse it
+    deep learning models need more data
+    deep learning models training are costly due to graphics card use
+    solved by Transfer learning
+    here we have already trained model which already trained on larger Data
+    and then this data model is directly used for another data
+    Working:
+    -> pretraining : taking a large data and then make a model and trained data
+    -> Fine tunini for a new task : predefined model used on another dataset
+    General Workflow:
+    -> import pretrained model
+    -> detach  classifier
+    -> attach our classifier
+    -> freeze feature extraction
+    -> train model on our data
+
+Recurrent Neural Network:
+    neural network processing on sequential data
+    good for text recognization
+    here we use loops to build Neural network
+    we need to convert text into numbers or embeddings(vector) cause RNN never understand any human language
+    here we use unfolding through time dimension technique
+    
+LSTM:
+    language modeling : predicted next word by previous words, unsupervised
+    we convert words into embedding vectors
+    these tensor goes to LSTM architecture
+    tensor goes to lstm sensor
+    data process sequential
+    we send single data as input at diffrent parameters
+    after process we get output
+    then next timestamps work until end

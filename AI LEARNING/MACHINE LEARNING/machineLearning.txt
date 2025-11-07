@@ -1,0 +1,174 @@
+Machine Learning :
+    set of techniques to make computers better at things that humans can do traditionally can do better than machines
+    making machines learn things like humans
+    Neural network models are created to trained data to computer like human childs get trained by neurons present in brain
+    used as deep Learning and mathematical models
+    machine Learning is a way like yt suggst us a videos by our history
+    ai modele get trained by previous history and through that they give answers
+
+
+Simple Linear Regression : 
+    predictable value is continuous
+    learning a mapping function from inputs and outputs, assuming a linear relationship
+    it predicts continuous values ased on inputs
+    use in relationship analysis
+    it is first simple model 
+    best to find predictions when linea relations are linear
+     y = m*x + b    
+
+Linear Regression Model on Multiple Variables :
+    handle multiple variables and predicts values
+    y = m1x1 + m2x2 + mnxn + b
+
+Gradient and decent : 
+    creating  a prediction equation to find values
+    deriving an equation using data elements
+    mean square error (cost function)
+    Algorithm to find an Algorithm that finds best fit line for given training data set
+    slope in calulus (derivatives & partial derivatives)
+    it is a vector of partial derivatives
+    tells us how much and in which direction our model parameters should change to reduce error
+
+Save and trained model 
+    1. using pickle
+    2. using sklearn joblib
+    saving model into memory so we can use it letter
+    more trained model more efficient the modle is
+
+Dummy variables & One Hot encoading
+    Dealing with text data in ML
+    Categorical Variables : used in Multiple
+        Nominal : categories dont have any numeric order relationship
+        Ordinal : some relatinship between them
+    One Hot Encoading : assignng binary values to text data
+
+Trainning and Testing Data:
+    her we brake entire data in 80 - 20 part 
+    80 for trainin data
+    20 for testing data
+
+Logistic Regression:
+    use to solve clasification examples
+    predicted value is Categorical
+    Binary classification(two choises)
+    multiclass(multiple classifiation)
+    using sigmoid and Logit functions
+    converting linear into Logistic
+    y = m*x + b
+    y = 1 / ( 1 + e ^ -(m*x+b))
+
+Decison Tree:
+    trees in machine learning
+    to predict more data easily which is evenly spreaded
+    pure subset : low entropy(measure of randomness)
+    high information gain = more pure subset
+    Gini impurity : impurity in a dataset
+
+Support Vector Machine:
+    classification Algorithm
+    classification line : classifies two criterias
+    support vectors : nearby elements of clasification line
+    2d - single line
+    3d - plane
+    nd - hyperplane
+    High Gamma - considering only nearby support vectors with less disatnce
+    low Gamma - considering  nearby support vectors with more disatnce
+    High Regularization : no error in sketching classifiation line
+                          no support vectors on line
+    low Regularization :  some error in sketching classifiation line
+                          some support vectors on line
+    kernel : if so much data (even on x and y plane)
+        transform it into z = x^2 + y^2
+
+Random Forest Algorithm:
+    used in both regression and classification
+    simplification of decision Treemaking of many simple trees using decision trees by taking random sample
+    random samples are taken that is why called as random Forest
+    take decision by majority condition like voting
+
+k Fodd cross Validation:
+    cross validation model
+    evaluating model performance
+    Testing method:
+        1.entire data testing
+        2.train split method
+        3.k fold cross validation
+            lets take data sample
+            divide sample into 5 units (you can divide into many)
+            now test 1st train others
+            now test 2nd train others
+            now test 3rd train others
+            now test 4th train others
+            now test 5th train others
+            make average score of all five anfd that is performance
+               
+K means clustering Algorithm :
+    use to find clusters in data sets
+    k is parameters use to finding clusters
+    s1. identify to clusters cconsider as center of clusters (centroid)
+    s2. finding distance of datapoints with clusters
+    s3. adjust centroids to make them at centre actually
+    s4. repeat process until none of points are changing clustering
+    s5. this will be the final clustering
+    How to determine k:
+        Algo method
+        start with some Kwe copute sum of squared errors
+            for each cluster calculate distance of datapoints with centroid
+            square it and sum it
+            once you have k drraw plot
+            more k , less error
+            to find best cluster  we use elbow techmique
+
+Naive bayes classifier Algorithm:
+    basics of probability
+    conditional probability
+    p(a/b) = p(b/a)*p(a) / p(b)
+    here we make a neive assumption which features every data column in dataset each independent of each others
+    3 classifiers : 
+         Bernoulli - binary features
+         Multinominal - discrete data
+         Gaussian - continuous features
+
+
+Hyper Parameter Tunning:
+    process of choosing best parameters
+    uses GrindSearchCV & RandomizedSearchCV
+
+L1 & L2 Regularization:
+    solving overfitted model
+    underfit : data not fitted many elements even they are not nearby
+    overfit : every element is fitted increase complexity
+    balancefit : not all element are fitting but all are nearby
+    Here we try to shrink our elements to get better equation
+    in L2 we use square theta parameter
+    in L1 we use absolute value of theta parameter
+
+K nearest neighbor's classification (KNN):
+    find value of k by trial and error to find nearest points(data)
+    k should not be very small or very large
+
+Principal Component Analysis:
+    use to reduce dimensions of data or features of data
+    useless data reductions for faster data visualization 
+    figures most important features
+    creates most important feature called as Principal Component
+    derived using eigon vector
+    scale features before applying PCA 
+    called as dimensional redunctioal technique
+
+Bias vs Variancs machine learnning:
+    in machine learning we try to make our model more balanced
+    on chosing diffrent training samples if test samples varies to much, it is called as high variance
+    more error in test samples more high variance (mostly  overfit model)
+    test error does not vary is called low Bias (mostly underfit model)
+    ias is a measurment of how acccurately a model can capture a pattern in a training dataset.
+    train error more then high Bias
+    less train error then less Bias
+    we need less bias
+
+Bagging (Bootstrap Aggregation):
+    for clasification training multiple models and combined them
+    Resampling with replacment 
+    making diffrent small data and models on them then train every model then majority prediction is a prediction
+    underlying model can be anyhing(svm, knn, logisticRegression)
+    Bagged Trees : each model is tree

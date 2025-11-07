@@ -1,0 +1,38 @@
+Data Manipulation:
+    changing, organizing preparing data to make it useful and easier to understand
+
+Data Analysis:
+    Extracting patterns, trends and insights from data to solve problem
+
+Python Pandas:
+    created in 2008
+    use for data cleaning, Analysis and Aggregation and Manipulation
+    python library
+    works seamlessely with  structured data formats like excel
+    handles missing values
+    Built on numpy for fast computations
+    high performance
+    easy to use
+    integration with other libraries
+    command to install pandas -> pip install pandas
+
+Series:
+    one dimensional labelled array
+    each element has unique label (index)
+    use to  track changes and patterns over time
+Dataframe:
+    two dimensional labelled
+    consists of:
+        rows (indices)
+        columns (names)
+
+encoading:
+    process of converting text into computer understandable language or formats
+    encoading="utf-8"
+    encoading="latin1"
+    to handle errors due to encoding
+
+Data exploration:
+    understand data set 
+    identify problem
+    plan next steps

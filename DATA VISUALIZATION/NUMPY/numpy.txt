@@ -1,0 +1,24 @@
+numpy: python Library
+    simplifies python
+    actual  numpy is based on c++
+    python numpy fetches data from c++ numpy
+
+Array in numpy:
+    element wise operation
+    more efficient in operations
+    there are multiple methods on array
+    vector : array with operations
+    matrix : 2d array
+    Tensor : multidimensional Array
+    Properties: shape, dimension, size, data type
+    there are multiple functions like mean,  max, min, cumulative, average , etc...
+
+matpolib:
+    python Library
+    use to plot using given data
+
+Vector:
+    same as array, has extra operations
+
+    
+    
